@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            margin: 0;padding: 0;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: rgb(15,16,92);
+            color: white;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+<nav style="height: 50px;
+    color: rgb(15, 16, 92);
+    background-color: white;
+    border-width: 5px;
+    border-bottom-style: solid;
+    border-color: rgb(15, 16, 92);
+    display: flex;
+    justify-content: space-between;
+    padding: 10PX;
+    align-items: center;
+   ">
+   <div style="display: flex; align-items: center; gap: 10px;">
+    <img src="{% static 'atlas_notify/images/LOGO.png' %}" alt="LOGO" style="width: 140px; height: 60px ;">
+   </div>
+    <div style="font-size: 25px; gap: 10px;">
+        <a  href="{% url 'notification_list' %}">Home</a>
+        <a style="padding: 5px; "href="{% url 'staff_list' %}">Staff</a>
+        <a  href="{% url 'driver_list' %}">Drivers</a>
+    </div>
+    </nav>
+    <div style="margin: 50px; ">
+<h2>Company Staff</h2>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Date of Birth</th>
+        <th>Age</th>
+        <th>Phone Number</th>
+    </tr>
+
+    {% for staff in staffs %}
+    <tr>
+        <td>{{ staff.full_name }}</td>
+        <td>{{ staff.email }}</td>
+        <td>{{ staff.date_of_birth }}</td>
+        <td>Age: {{ staff.age }}</td>
+        <td>{{ staff.phone_number}}</td>
+        
+
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="2">No staff available</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+</body>
+</html>

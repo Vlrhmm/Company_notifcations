@@ -1,0 +1,58 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Company Notifications</title>
+</head>
+<body style=" margin: 0;padding: 0; align-items: center;">
+    <nav style="height: 50px;
+    color: rgb(15, 16, 92);
+    background-color: white;
+    border-width: 5px;
+    border-bottom-style: solid;
+    border-color: rgb(15, 16, 92);
+    display: flex;
+    justify-content: space-between;
+    padding: 10PX;
+    align-items: center;
+   ">
+   <div style="display: flex; align-items: center; gap: 10px;">
+    <img src="{% static 'atlas_notify/images/LOGO.png' %}" alt="LOGO" style="width: 140px; height: 60px ;">
+   </div>
+    <div style="font-size: 25px; gap: 10px;">
+        <a  href="{% url 'notification_list' %}">Home</a>
+        <a style="padding: 5px; "href="{% url 'staff_list' %}">Staff</a>
+        <a  href="{% url 'driver_list' %}">Drivers</a>
+    </div>
+    </nav>
+    <div style="margin: 50px; display: flex; flex-direction: column; align-items: center;">
+    <h1>Company Events</h1>
+
+    <h2>🔥 Today’s Events</h2>
+    
+
+    {% for n in todays_events %}
+        <div style="border: 2px solid rgb(15, 16, 92); width: 500px; padding: 15px; margin-bottom: 10px;">
+            <h3>{{ n.title }}</h3>
+            <p>{{ n.message }}</p>
+            <small>{{ n.event_date }}</small>
+        </div>
+       
+    {% empty %}
+        <p>No events today.</p>
+    {% endfor %}
+
+    <h2>📅 Upcoming Events (Next 7 Days)</h2>
+    {% for n in upcoming_events %}
+        <div style="border: 2px solid  rgb(15, 16, 92); width: 500px;  padding: 15px; margin-bottom: 10px;">
+            <h3>{{ n.title }}</h3>
+            <p>{{ n.message }}</p>
+            <small>{{ n.event_date }}</small>
+        </div>
+    {% empty %}
+        <p>No upcoming events.</p>
+    {% endfor %}
+    </div>
+</body>
+</html>

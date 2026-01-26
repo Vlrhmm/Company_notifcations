@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Drivers</title>
+    <style>
+        body { font-family: Arial; padding: 20px;margin: 0;padding: 0; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; border-bottom: 1px solid #ddd; }
+        th { background: rgb(15,16,92); color: white; }
+    </style>
+</head>
+<body>
+<nav style="height: 50px;
+    color: rgb(15, 16, 92);
+    background-color: white;
+    border-width: 5px;
+    border-bottom-style: solid;
+    border-color: rgb(15, 16, 92);
+    display: flex;
+    justify-content: space-between;
+    padding: 10PX;
+    align-items: center;
+   ">
+   <div style="display: flex; align-items: center; gap: 10px;">
+    <img src="{% static 'atlas_notify/images/LOGO.png' %}" alt="LOGO" style="width: 140px; height: 60px ;">
+   </div>
+    <div style="font-size: 25px; gap: 10px;">
+        <a  href="{% url 'notification_list' %}">Home</a>
+        <a style="padding: 5px; "href="{% url 'staff_list' %}">Staff</a>
+        <a  href="{% url 'driver_list' %}">Drivers</a>
+    </div>
+    </nav> 
+<div style="margin: 50px; ">
+<h2>Company Drivers</h2>
+
+<table>
+    <tr>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Date of Birth</th>
+        <th>Age</th>
+        <th>Phone Number</th>
+        <th>License Expiry</th>
+    </tr>
+
+    {% for driver in drivers %}
+    <tr>
+        <td>{{ driver.name }}</td>
+        <td>{{ driver.email }}</td>
+        <td>{{ driver.date_of_birth }}</td>
+        <td>Age: {{ driver.age }}</td>
+        <td>{{ driver.phone_number}}</td>
+        <td>{{ driver.license_expiry_date }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">No drivers found</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+
+</body>
+</html>
