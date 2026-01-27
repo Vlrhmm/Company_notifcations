@@ -1,10 +1,24 @@
+from django.http import HttpResponse
 from django.shortcuts import render
 from datetime import date, timedelta
 from .models import Notification
 from .models import Staff
 from .models import Driver
 from .utils import create_birthday_notifications
+from django.core.mail import send_mail
+from django.conf import settings
 
+def some_view(request):
+    
+    send_mail(
+        subject='Notification Subject',
+        message='This is the notification message',
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        recipient_list=['recipient@example.com'],
+        fail_silently=False,
+    )
+    
+    return HttpResponse('Email sent!')
 
 
 
