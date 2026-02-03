@@ -124,3 +124,6 @@ EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'valhmmnd@gmail.com'
 EMAIL_HOST_PASSWORD = 'ezlx wmym asab bmki'
 DEFAULT_FROM_EMAIL = 'valhmmnd@gmail.com'
+
+LOGIN_URL = "/login/"
+LOGIN_REDIRECT_URL = "/"

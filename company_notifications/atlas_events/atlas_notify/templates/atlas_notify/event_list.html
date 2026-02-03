@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            margin: 0;padding: 0;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: rgb(15,16,92);
+            color: white;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+<nav style="height: 50px;
+    color: rgb(15, 16, 92);
+    background-color: white;
+    border-width: 5px;
+    border-bottom-style: solid;
+    border-color: rgb(15, 16, 92);
+    display: flex;
+    justify-content: space-between;
+    padding: 10PX;
+    align-items: center;
+   ">
+   <div style="display: flex; align-items: center; gap: 10px;">
+    <img src="{% static 'atlas_notify/images/LOGO.png' %}" alt="LOGO" style="width: 140px; height: 60px ;">
+   </div>
+    <div style="font-size: 25px; gap: 10px;">
+        <a  href="{% url 'notification_list' %}">Home</a>
+        {% if user.is_authenticated and user.userprofile.role in "admin manager" %}
+        <a style="padding: 5px; "href="{% url 'staff_list' %}">Staff</a>
+        <a  href="{% url 'driver_list' %}">Drivers</a>
+        {% endif %}
+
+        
+    </div>
+    </nav>
+    <div style="margin: 50px; ">
+<h2> Events</h2>
+
+<table>
+    <tr>
+        <th>Event</th>
+        <th>Date</th>
+    </tr>
+
+    {% for event in events %}
+    <tr>
+        <td>{{ event.title }}</td>
+        <td>{{ event.event_date }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">No events found</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</div>
+</body>
+</html>

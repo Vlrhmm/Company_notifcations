@@ -7,6 +7,28 @@ from .models import Driver
 from .utils import create_birthday_notifications
 from django.core.mail import send_mail
 from django.conf import settings
+from django.contrib.auth.decorators import login_required
+from .decorators import role_required
+from django.contrib.auth import authenticate, login
+from django.shortcuts import render, redirect
+
+def login_view(request):
+    if request.method == "POST":
+        username = request.POST.get("username")
+        password = request.POST.get("password")
+
+        user = authenticate(request, username=username, password=password)
+
+        if user:
+            login(request, user)
+            return redirect("/")  # goes to notifications (home)
+
+        return render(request, "atlas_notify/login.html", {
+            "error": "Invalid login details"
+        })
+
+    return render(request, "atlas_notify/login.html")
+
 
 def some_view(request):
     
@@ -21,7 +43,16 @@ def some_view(request):
     return HttpResponse('Email sent!')
 
 
+def event_list(request):
+    events = Notification.objects.filter(
+       
+    )
 
+    return render(
+        request,
+        "atlas_notify/event_list.html",
+        {"events": events}
+    )
 
 def staff_list(request):
     staffs = Staff.objects.all()
@@ -64,3 +95,20 @@ def notification_list(request):
         "todays_events": todays_events,
         "upcoming_events": upcoming_events,
     })
+
+
+
+@login_required
+def staff_list(request):
+    ...
+@login_required
+def driver_list(request):
+    ...
+
+
+@role_required(["admin", "manager"])
+def staff_list(request):
+    ...
+@role_required(["admin", "manager"])
+def driver_list(request):
+    ...
