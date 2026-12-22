@@ -22,10 +22,8 @@
    </div>
     <div style="font-size: 25px; gap: 10px;">
         <a  href="{% url 'notification_list' %}">Home</a>
-       {% if user.is_authenticated and user.userprofile.role in "admin manager" %}
         <a style="padding: 5px; "href="{% url 'staff_list' %}">Staff</a>
         <a  href="{% url 'driver_list' %}">Drivers</a>
-        {% endif %}
         <a  href="{% url 'event_list' %}">Events</a>
     </div>
     </nav>
@@ -53,6 +51,7 @@
             <p>{{ n.message }}</p>
             <small>{{ n.event_date }}</small>
         </div>
+       
     {% empty %}
         <p>No upcoming events.</p>
     {% endfor %}

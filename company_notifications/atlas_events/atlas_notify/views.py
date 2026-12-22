@@ -7,8 +7,8 @@ from .models import Driver
 from .utils import create_birthday_notifications
 from django.core.mail import send_mail
 from django.conf import settings
-from django.contrib.auth.decorators import login_required
-from .decorators import role_required
+# from django.contrib.auth.decorators import login_required
+# from .decorators import role_required
 from django.contrib.auth import authenticate, login
 from django.shortcuts import render, redirect
 
@@ -83,13 +83,14 @@ def notification_list(request):
 
 def notification_list(request):
     today = date.today()
+    next_week = today + timedelta(days=7)
 
     # CREATE birthday notifications FIRST
     create_birthday_notifications()
 
     # Then load events
     todays_events = Notification.objects.filter(event_date=today)
-    upcoming_events = Notification.objects.filter(event_date__range=[today, today+timedelta(days=7)])
+    upcoming_events = Notification.objects.filter(event_date__range=[today, next_week])
 
     return render(request, "atlas_notify/notification_list.html",  {
         "todays_events": todays_events,
@@ -98,17 +99,17 @@ def notification_list(request):
 
 
 
-@login_required
-def staff_list(request):
-    ...
-@login_required
-def driver_list(request):
-    ...
+# @login_required
+# def staff_list(request):
+#     ...
+# @login_required
+# def driver_list(request):
+#     ...
 
 
-@role_required(["admin", "manager"])
-def staff_list(request):
-    ...
-@role_required(["admin", "manager"])
-def driver_list(request):
-    ...
+# @role_required(["admin", "manager"])
+# def staff_list(request):
+#     ...
+# @role_required(["admin", "manager"])
+# def driver_list(request):
+#     ...
